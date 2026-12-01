@@ -911,3 +911,15 @@ summary:focus-visible {
     flex-shrink: 0;
 }
 
+
+
+.hero-actions .button-demo {
+    background: #0FFCBE;
+    color: #0C192D;
+    font-weight: 800;
+}
+
+.hero-actions .button-demo:hover {
+    background: #0DDDA8;
+    color: #0C192D;
+}

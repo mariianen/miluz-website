@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Miluz | Interactive Demo</title>
+
+    <meta name="description"
+        content="Experimente uma simulação interativa da arquitetura de inteligência conversacional da Miluz.">
+
+    <meta name="theme-color" content="#0C192D">
+
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="demo.css">
+
+    <script defer src="demo.js"></script>
+</head>
+
+<body class="demo-page">
+
+    <header class="header">
+
+        <nav class="navbar container" aria-label="Navegação principal">
+
+            <a href="index.html" class="brand" aria-label="Miluz - Início">
+                <img src="assets/logo.svg"
+                    class="brand-logo"
+                    alt=""
+                    width="43"
+                    height="43">
+
+                <span>Miluz<span class="brand-dot">.</span></span>
+            </a>
+
+            <a href="index.html" class="button button-small">
+                ← Voltar ao site
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main class="demo-main container">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="demo-intro">
+
+            <span class="eyebrow">
+                <span class="status-dot"></span>
+                MILUZ INTERACTIVE EXPERIENCE
+            </span>
+
+            <h1>
+                Conheça a inteligência
+                <span>por trás da conversa.</span>
+            </h1>
+
+            <p>
+                Explore como a arquitetura da Miluz pode classificar
+                intenções, avaliar riscos e direcionar atendimentos
+                automatizados ou humanos.
+            </p>
+
+            <div class="demo-disclaimer">
+                <strong>Ambiente demonstrativo</strong>
+
+                <p>
+                    Esta experiência utiliza cenários fictícios e respostas
+                    predefinidas em JavaScript. Não está conectada ao backend,
+                    ao banco de dados ou à API do Gemini.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- CENÁRIOS -->
+
+        <section class="scenario-section">
+
+            <div class="demo-section-heading">
+                <span class="eyebrow">EXPERIMENTE</span>
+                <h2>Escolha um cenário de atendimento.</h2>
+            </div>
+
+            <div class="scenario-grid">
+
+                <button class="scenario-button"
+                    data-scenario="rastreio"
+                    aria-pressed="false">
+
+                    <span class="scenario-icon">01</span>
+
+                    <strong>Rastreamento</strong>
+
+                    <small>Onde está meu pedido?</small>
+
+                </button>
+
+                <button class="scenario-button"
+                    data-scenario="devolucao"
+                    aria-pressed="false">
+
+                    <span class="scenario-icon">02</span>
+
+                    <strong>Troca e devolução</strong>
+
+                    <small>Quero devolver meu produto.</small>
+
+                </button>
+
+                <button class="scenario-button"
+                    data-scenario="reembolso"
+                    aria-pressed="false">
+
+                    <span class="scenario-icon">03</span>
+
+                    <strong>Reembolso</strong>
+
+                    <small>Qual é o status do meu reembolso?</small>
+
+                </button>
+
+                <button class="scenario-button"
+                    data-scenario="humano"
+                    aria-pressed="false">
+
+                    <span class="scenario-icon">04</span>
+
+                    <strong>Atendimento humano</strong>
+
+                    <small>Quero falar com um atendente.</small>
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- AMBIENTE INTERATIVO -->
+
+        <section class="workspace">
+
+            <!-- CHAT -->
+
+            <article class="chat-panel">
+
+                <div class="chat-header">
+
+                    <div class="assistant-profile">
+
+                        <img src="assets/logo.svg"
+                            alt=""
+                            width="44"
+                            height="44">
+
+                        <div>
+                            <h2>Miluz Assistant</h2>
+
+                            <span class="assistant-status">
+                                ● Simulação disponível
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <button id="reset-demo" class="reset-button">
+                        Nova conversa
+                    </button>
+
+                </div>
+
+                <div id="chat-messages"
+                    class="chat-messages"
+                    role="log"
+                    aria-label="Conversa demonstrativa"
+                    aria-live="polite">
+
+                    <div class="message assistant-message">
+
+                        <span class="message-author">MILUZ ASSISTANT</span>
+
+                        <p>
+                            Olá! Eu sou a Miluz. Seja bem-vindo à nossa
+                            demonstração interativa.
+                        </p>
+
+                        <p>
+                            Selecione um dos cenários acima para descobrir
+                            como funciona o fluxo de atendimento.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div id="typing-indicator"
+                    class="typing-indicator"
+                    role="status"
+                    hidden>
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                    <small>Simulando processamento...</small>
+
+                </div>
+
+                <div class="chat-footer">
+
+                    <span class="status-dot"></span>
+
+                    <span>
+                        Sandbox demonstrativo · Dados fictícios
+                    </span>
+
+                </div>
+
+            </article>
+
+            <!-- MOTOR DE DECISÃO -->
+
+            <aside class="decision-panel">
+
+                <div class="decision-header">
+
+                    <span class="eyebrow">DECISION INTELLIGENCE</span>
+
+                    <h2>Miluz Decision Engine</h2>
+
+                    <p>
+                        Visualização das etapas simuladas de decisão.
+                    </p>
+
+                </div>
+
+                <div class="decision-fields"
+                    aria-live="polite"
+                    aria-atomic="true">
+
+                    <div class="decision-field">
+                        <span>Intent Classification</span>
+                        <strong id="intent-value">Aguardando cenário</strong>
+                    </div>
+
+                    <div class="decision-field">
+                        <span>Risk Assessment</span>
+                        <strong id="risk-value">—</strong>
+                    </div>
+
+                    <div class="decision-field">
+                        <span>Decision Strategy</span>
+                        <strong id="decision-value">—</strong>
+                    </div>
+
+                    <div class="decision-field">
+                        <span>Tool Execution</span>
+                        <strong id="tool-value">—</strong>
+                    </div>
+
+                    <div class="decision-field">
+                        <span>Human Handoff</span>
+                        <strong id="handoff-value">—</strong>
+                    </div>
+
+                    <div class="decision-field">
+                        <span>Processing Mode</span>
+                        <strong>JavaScript Simulation</strong>
+                    </div>
+
+                </div>
+
+                <div class="decision-footer">
+                    <span class="status-dot"></span>
+                    Visualização demonstrativa da arquitetura
+                </div>
+
+            </aside>
+
+        </section>
+
+        <!-- FLUXO DE PROCESSAMENTO -->
+
+        <section class="pipeline-section">
+
+            <div class="demo-section-heading">
+
+                <span class="eyebrow">PROCESSING PIPELINE</span>
+
+                <h2>Da mensagem à decisão.</h2>
+
+            </div>
+
+            <div class="pipeline-grid">
+
+                <article class="pipeline-step" id="step-input">
+                    <span>01</span>
+                    <h3>Input</h3>
+                    <p>Recebimento da mensagem</p>
+                </article>
+
+                <article class="pipeline-step" id="step-intent">
+                    <span>02</span>
+                    <h3>Classification</h3>
+                    <p>Identificação da intenção</p>
+                </article>
+
+                <article class="pipeline-step" id="step-risk">
+                    <span>03</span>
+                    <h3>Governance</h3>
+                    <p>Avaliação de risco</p>
+                </article>
+
+                <article class="pipeline-step" id="step-action">
+                    <span>04</span>
+                    <h3>Decision</h3>
+                    <p>Definição da estratégia</p>
+                </article>
+
+                <article class="pipeline-step" id="step-output">
+                    <span>05</span>
+                    <h3>Output</h3>
+                    <p>Resposta ou supervisão</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMAÇÕES TÉCNICAS -->
+
+        <section class="payload-section">
+
+            <details>
+
+                <summary>Explorar JSON da decisão simulada</summary>
+
+                <pre id="json-output">{
+    "status": "aguardando_cenario",
+    "mode": "simulation"
+}</pre>
+
+            </details>
+
+        </section>
+
+        <!-- CTA -->
+
+        <section class="demo-cta">
+
+            <span class="eyebrow">BEHIND THE TECHNOLOGY</span>
+
+            <h2>Conheça a arquitetura real da Miluz.</h2>
+
+            <p>
+                Explore o código-fonte, os testes automatizados,
+                a documentação e os mecanismos de governança
+                implementados na plataforma.
+            </p>
+
+            <a href="https://github.com/mariianen/miluz-ai"
+                class="button"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                Explorar arquitetura no GitHub ↗
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="index.html" class="brand">
+                Miluz<span class="brand-dot">.</span>
+            </a>
+
+            <p>© 2026 Miluz. Projeto autoral e demonstrativo.</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
